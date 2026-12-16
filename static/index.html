@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow — личный планировщик</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="/">StudyFlow</a>
+        <span class="header-subtitle">Твоё пространство продуктивности</span>
+    </header>
+
+    <main class="container">
+        <section class="welcome">
+            <p class="eyebrow">ТВОЁ ПРОСТРАНСТВО ПРОДУКТИВНОСТИ</p>
+            <h1>Планируй. Действуй. Достигай.</h1>
+            <p class="description">
+                Организуй своё расписание, управляй задачами
+                и отслеживай личный прогресс.
+            </p>
+        </section>
+
+        <section class="task-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ОРГАНИЗУЙ СВОЙ ДЕНЬ</p>
+                    <h2>Мои задачи</h2>
+                </div>
+            </div>
+
+            <form id="task-form" class="task-form">
+                <input type="hidden" id="task-id">
+
+                <label for="title">Название задачи</label>
+                <input
+                    type="text"
+                    id="title"
+                    maxlength="200"
+                    placeholder="Например, изучить FastAPI"
+                    required
+                >
+
+                <label for="description">Описание</label>
+                <textarea
+                    id="description"
+                    rows="3"
+                    placeholder="Дополнительная информация..."
+                ></textarea>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="due-date">Срок выполнения</label>
+                        <input type="date" id="due-date">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="priority">Приоритет</label>
+                        <select id="priority">
+                            <option value="low">Низкий</option>
+                            <option value="medium" selected>Средний</option>
+                            <option value="high">Высокий</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-button" class="primary-button">
+                        Добавить задачу
+                    </button>
+
+                    <button type="button" id="cancel-button" class="secondary-button" hidden>
+                        Отмена
+                    </button>
+                </div>
+            </form>
+
+            <p id="message" class="message" role="status" aria-live="polite"></p>
+
+            <div class="tasks-heading">
+                <h3>Список задач</h3>
+                <span id="task-counter" class="task-counter">0 задач</span>
+            </div>
+
+            <div id="tasks-list" class="tasks-list">
+                <p class="empty-state">Загрузка задач...</p>
+            </div>
+        </section>
+
+        <section class="future-section">
+            <h2>Другие возможности StudyFlow</h2>
+
+            <div class="future-grid">
+                <article class="future-card">
+                    <span>📅</span>
+                    <h3>Расписание</h3>
+                    <p>Планирование событий и времени.</p>
+                    <small>В разработке</small>
+                </article>
+
+                <article class="future-card">
+                    <span>🎯</span>
+                    <h3>Цели недели</h3>
+                    <p>Постановка и отслеживание целей.</p>
+                    <small>В разработке</small>
+                </article>
+
+                <article class="future-card">
+                    <span>✎</span>
+                    <h3>Рефлексия</h3>
+                    <p>Ежедневные записи и анализ прогресса.</p>
+                    <small>В разработке</small>
+                </article>
+            </div>
+        </section>
+
+        <footer>
+            StudyFlow · Планируй своё время осознанно
+        </footer>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
