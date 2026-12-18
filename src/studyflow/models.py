@@ -1,4 +1,6 @@
 from datetime import date, datetime, time
+from typing import Literal
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import (
     Boolean,
     CheckConstraint,
@@ -129,6 +131,11 @@ class WeeklyGoal(Base):
         default=False,
         nullable=False,
     )
+    is_primary: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
     created_at: Mapped[DateTime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
@@ -136,40 +143,100 @@ class WeeklyGoal(Base):
     )
 
 
+
 class Reflection(Base):
-    """Model for daily reflections."""
+    """Model for weekly reflections."""
 
     __tablename__ = "reflections"
+
+    __table_args__ = (
+        CheckConstraint(
+            "productivity_rating IS NULL OR "
+            "productivity_rating BETWEEN 1 AND 5",
+            name="check_reflection_rating",
+        ),
+    )
 
     id: Mapped[int] = mapped_column(
         Integer,
         primary_key=True,
         index=True,
     )
+
+    # Дата понедельника недели
     reflection_date: Mapped[Date] = mapped_column(
         Date,
         nullable=False,
         unique=True,
         index=True,
     )
+
+    # Что получилось
     achievements: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
     )
-    unfinished_tasks: Mapped[str | None] = mapped_column(
+
+    # Что не получилось
+    difficulties: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
     )
+
+    # Что стоит улучшить
     improvements: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
     )
+
+    # Что перенести на следующую неделю
+    next_week_plan: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    # Общие впечатления
+    impressions: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    # Оценка продуктивности от 1 до 5
+    productivity_rating: Mapped[int | None] = mapped_column(
+        Integer,
+        nullable=True,
+    )
+
+    # Старое поле оставляем для совместимости
     mood: Mapped[int | None] = mapped_column(
         Integer,
         nullable=True,
     )
+
     created_at: Mapped[DateTime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False,
     )
+class WeeklyGoalCreate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    description: str | None = None
+    week_start: date
+
+
+class WeeklyGoalUpdate(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+    description: str | None = None
+    is_completed: bool
+
+
+class WeeklyGoalRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    title: str
+    description: str | None
+    week_start: date
+    is_completed: bool
+    is_primary: bool
+    created_at: datetime

@@ -1,126 +1,705 @@
 
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>StudyFlow — личный планировщик</title>
+
     <link rel="stylesheet" href="/static/style.css">
 </head>
+
 <body>
+
+    <!-- ШАПКА САЙТА -->
     <header class="header">
+
         <a class="logo" href="/">StudyFlow</a>
-        <span class="header-subtitle">Твоё пространство продуктивности</span>
+
+        <span class="header-subtitle">
+            Твоё пространство продуктивности
+        </span>
+
+        <nav class="main-navigation">
+            <a href="#week-section">Моя неделя</a>
+            <a href="#reflection-section">Рефлексия</a>
+        </nav>
+
     </header>
 
+
     <main class="container">
+
+        <!-- ПРИВЕТСТВИЕ -->
         <section class="welcome">
-            <p class="eyebrow">ТВОЁ ПРОСТРАНСТВО ПРОДУКТИВНОСТИ</p>
-            <h1>Планируй. Действуй. Достигай.</h1>
-            <p class="description">
-                Организуй своё расписание, управляй задачами
-                и отслеживай личный прогресс.
+
+            <p class="eyebrow">
+                ТВОЁ ПРОСТРАНСТВО ПРОДУКТИВНОСТИ
             </p>
+
+            <h1>Планируй. Действуй. Достигай.</h1>
+
+            <p class="description">
+                Организуй свои задачи, планируй события
+                и отслеживай продуктивность каждой недели.
+            </p>
+
         </section>
 
-        <section class="task-section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">ОРГАНИЗУЙ СВОЙ ДЕНЬ</p>
-                    <h2>Мои задачи</h2>
-                </div>
-            </div>
 
-            <form id="task-form" class="task-form">
-                <input type="hidden" id="task-id">
+        <!-- МОЯ НЕДЕЛЯ -->
+        <section id="week-section" class="week-section">
 
-                <label for="title">Название задачи</label>
-                <input
-                    type="text"
-                    id="title"
-                    maxlength="200"
-                    placeholder="Например, изучить FastAPI"
-                    required
-                >
+            <!-- ЦЕЛЬ НЕДЕЛИ -->
+            <section
+                id="primary-goal-card"
+                class="primary-goal-card"
+                hidden
+            >
 
-                <label for="description">Описание</label>
-                <textarea
-                    id="description"
-                    rows="3"
-                    placeholder="Дополнительная информация..."
-                ></textarea>
+                <div class="primary-goal-content">
 
-                <div class="form-row">
-                    <div class="form-field">
-                        <label for="due-date">Срок выполнения</label>
-                        <input type="date" id="due-date">
+                    <p class="eyebrow">
+                        ТВОЙ ФОКУС НА ЭТУ НЕДЕЛЮ
+                    </p>
+
+                    <h2 id="primary-goal-title"></h2>
+
+                    <p id="primary-goal-description"></p>
+
+                    <div class="primary-goal-status">
+                        <span id="primary-goal-status-text">
+                            Цель ещё в процессе
+                        </span>
                     </div>
 
-                    <div class="form-field">
-                        <label for="priority">Приоритет</label>
-                        <select id="priority">
-                            <option value="low">Низкий</option>
-                            <option value="medium" selected>Средний</option>
-                            <option value="high">Высокий</option>
-                        </select>
+                </div>
+
+                <div class="primary-goal-decoration">
+                    ✦
+                </div>
+
+            </section>
+
+
+            <!-- НЕДЕЛЬНЫЙ КАЛЕНДАРЬ -->
+            <section class="calendar-section">
+
+                <div class="calendar-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            ПЛАНИРУЙ СВОЁ ВРЕМЯ
+                        </p>
+
+                        <h2>Недельный календарь</h2>
                     </div>
-                </div>
 
-                <div class="form-actions">
-                    <button type="submit" id="submit-button" class="primary-button">
-                        Добавить задачу
+                    <button
+                        type="button"
+                        id="add-event-button"
+                        class="primary-button"
+                    >
+                        + Добавить событие
                     </button>
 
-                    <button type="button" id="cancel-button" class="secondary-button" hidden>
-                        Отмена
-                    </button>
                 </div>
-            </form>
 
-            <p id="message" class="message" role="status" aria-live="polite"></p>
 
-            <div class="tasks-heading">
-                <h3>Список задач</h3>
-                <span id="task-counter" class="task-counter">0 задач</span>
-            </div>
+                <!-- НАВИГАЦИЯ КАЛЕНДАРЯ -->
+                <div class="calendar-navigation">
 
-            <div id="tasks-list" class="tasks-list">
-                <p class="empty-state">Загрузка задач...</p>
-            </div>
+                    <button
+                        type="button"
+                        id="calendar-prev"
+                        class="secondary-button"
+                    >
+                        ←
+                    </button>
+
+                    <button
+                        type="button"
+                        id="calendar-today"
+                        class="secondary-button"
+                    >
+                        Сегодня
+                    </button>
+
+                    <button
+                        type="button"
+                        id="calendar-next"
+                        class="secondary-button"
+                    >
+                        →
+                    </button>
+
+                    <span id="calendar-week-label"></span>
+
+                </div>
+
+
+                <!-- ФОРМА СОБЫТИЯ -->
+                <form id="event-form" class="event-form" hidden>
+
+                    <h3 id="event-form-title">
+                        Новое событие
+                    </h3>
+
+                    <label for="event-title">
+                        Название
+                    </label>
+
+                    <input
+                        type="text"
+                        id="event-title"
+                        maxlength="200"
+                        placeholder="Например, занятие по английскому"
+                        required
+                    >
+
+                    <label for="event-description">
+                        Описание
+                    </label>
+
+                    <textarea
+                        id="event-description"
+                        rows="2"
+                        placeholder="Дополнительная информация..."
+                    ></textarea>
+
+
+                    <div class="form-row">
+
+                        <div class="form-field">
+                            <label for="event-date">Дата</label>
+
+                            <input
+                                type="date"
+                                id="event-date"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="event-start">Начало</label>
+
+                            <input
+                                type="time"
+                                id="event-start"
+                                value="09:00"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="event-end">Окончание</label>
+
+                            <input
+                                type="time"
+                                id="event-end"
+                                value="10:00"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            id="event-submit"
+                            class="primary-button"
+                        >
+                            Сохранить событие
+                        </button>
+
+                        <button
+                            type="button"
+                            id="event-cancel"
+                            class="secondary-button"
+                        >
+                            Отмена
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <p
+                    id="event-message"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- СЕТКА КАЛЕНДАРЯ -->
+                <div class="calendar-grid-wrapper">
+                    <div id="calendar-grid" class="calendar-grid"></div>
+                </div>
+
+            </section>
+
+
+            <!-- НЕДЕЛЬНЫЕ ЦЕЛИ -->
+            <section class="weekly-goals-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            ДВИГАЙСЯ К РЕЗУЛЬТАТУ
+                        </p>
+
+                        <h2>Цели недели</h2>
+
+                        <p>
+                            Выбери главное, чего хочешь достичь на этой неделе.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- ФОРМА ДОБАВЛЕНИЯ ЦЕЛИ -->
+                <form id="weekly-goal-form" class="weekly-goal-form">
+
+                    <input
+                        type="hidden"
+                        id="weekly-goal-id"
+                    >
+
+                    <label for="weekly-goal-title">
+                        Название цели
+                    </label>
+
+                    <input
+                        type="text"
+                        id="weekly-goal-title"
+                        maxlength="200"
+                        placeholder="Например, разобраться с FastAPI"
+                        required
+                    >
+
+
+                    <label for="weekly-goal-description">
+                        Описание
+                    </label>
+
+                    <textarea
+                        id="weekly-goal-description"
+                        rows="2"
+                        placeholder="Что именно планируешь сделать?"
+                    ></textarea>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            id="weekly-goal-submit"
+                            class="primary-button"
+                        >
+                            Добавить цель
+                        </button>
+
+                        <button
+                            type="button"
+                            id="weekly-goal-cancel"
+                            class="secondary-button"
+                            hidden
+                        >
+                            Отмена
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <p
+                    id="weekly-goal-message"
+                    class="message"
+                    role="status"
+                ></p>
+
+            </section>
+
+
+            <!-- МОИ ЗАДАЧИ -->
+            <section class="task-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="eyebrow">
+                            ОРГАНИЗУЙ СВОИ ДЕЛА
+                        </p>
+
+                        <h2>Мои задачи</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- ФОРМА ДОБАВЛЕНИЯ ЗАДАЧИ -->
+                <form id="task-form" class="task-form">
+
+                    <input
+                        type="hidden"
+                        id="task-id"
+                    >
+
+                    <label for="title">
+                        Название задачи
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        maxlength="200"
+                        placeholder="Например, изучить FastAPI"
+                        required
+                    >
+
+
+                    <label for="description">
+                        Описание
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="3"
+                        placeholder="Дополнительная информация..."
+                    ></textarea>
+
+
+                    <div class="form-row">
+
+                        <div class="form-field">
+                            <label for="due-date">
+                                Срок выполнения
+                            </label>
+
+                            <input
+                                type="date"
+                                id="due-date"
+                            >
+                        </div>
+
+                        <div class="form-field">
+                            <label for="priority">
+                                Приоритет
+                            </label>
+
+                            <select id="priority">
+                                <option value="low">Низкий</option>
+                                <option value="medium" selected>Средний</option>
+                                <option value="high">Высокий</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            id="submit-button"
+                            class="primary-button"
+                        >
+                            Добавить задачу
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancel-button"
+                            class="secondary-button"
+                            hidden
+                        >
+                            Отмена
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <p
+                    id="message"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- СПИСОК ЗАДАЧ -->
+                <div class="tasks-heading">
+
+                    <h3>Список задач</h3>
+
+                    <span
+                        id="task-counter"
+                        class="task-counter"
+                    >
+                        0 задач
+                    </span>
+
+                </div>
+
+
+                <div id="tasks-list" class="tasks-list">
+                    <p class="empty-state">
+                        Загрузка задач...
+                    </p>
+                </div>
+
+            </section>
+
         </section>
 
-        <section class="future-section">
-            <h2>Другие возможности StudyFlow</h2>
 
-            <div class="future-grid">
-                <article class="future-card">
-                    <span>📅</span>
-                    <h3>Расписание</h3>
-                    <p>Планирование событий и времени.</p>
-                    <small>В разработке</small>
-                </article>
+        <!-- РЕФЛЕКСИЯ НЕДЕЛИ -->
+        <section id="reflection-section" class="reflection-section">
 
-                <article class="future-card">
-                    <span>🎯</span>
-                    <h3>Цели недели</h3>
-                    <p>Постановка и отслеживание целей.</p>
-                    <small>В разработке</small>
-                </article>
+            <!-- ЗАГОЛОВОК -->
+            <div class="reflection-header">
 
-                <article class="future-card">
-                    <span>✎</span>
-                    <h3>Рефлексия</h3>
-                    <p>Ежедневные записи и анализ прогресса.</p>
-                    <small>В разработке</small>
-                </article>
+                <p class="reflection-eyebrow">
+                    ПОДВЕДИ ИТОГИ
+                </p>
+
+                <h2>Рефлексия недели</h2>
+
+                <p>
+                    Проанализируй свои результаты и подготовься к новой неделе.
+                </p>
+
             </div>
+
+
+            <!-- ПРОГРЕСС НЕДЕЛИ -->
+            <div class="weekly-statistics">
+
+                <div class="progress-main">
+
+                    <div class="progress-percent">
+                        <span>Прогресс недели</span>
+                        <strong id="weekly-completion">0%</strong>
+                    </div>
+
+                    <div class="progress-information">
+
+                        <div class="progress-track">
+                            <div
+                                id="weekly-progress-bar"
+                                class="progress-fill"
+                                style="width: 0%;"
+                            ></div>
+                        </div>
+
+                        <div class="progress-details">
+
+                            <span>
+                                Выполнено:
+                                <strong id="weekly-completed">0</strong>
+                            </span>
+
+                            <span>
+                                Осталось:
+                                <strong id="weekly-remaining">0</strong>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ФОРМА РЕФЛЕКСИИ -->
+            <div id="reflection-content" class="reflection-content">
+
+                <div class="reflection-form-heading">
+
+                    <h3>Итоги моей недели</h3>
+
+                    <p>
+                        Выдели время, чтобы спокойно подвести итоги.
+                    </p>
+
+                </div>
+
+
+                <!-- ОЦЕНКА ПРОДУКТИВНОСТИ -->
+                <div class="reflection-rating">
+
+                    <label class="reflection-question-title">
+                        Как ты оцениваешь свою продуктивность?
+                    </label>
+
+                    <div class="rating-stars">
+
+                        <input
+                            type="radio"
+                            name="productivity-rating"
+                            id="star-1"
+                            value="1"
+                        >
+                        <label for="star-1" title="1 звезда">★</label>
+
+                        <input
+                            type="radio"
+                            name="productivity-rating"
+                            id="star-2"
+                            value="2"
+                        >
+                        <label for="star-2" title="2 звезды">★</label>
+
+                        <input
+                            type="radio"
+                            name="productivity-rating"
+                            id="star-3"
+                            value="3"
+                        >
+                        <label for="star-3" title="3 звезды">★</label>
+
+                        <input
+                            type="radio"
+                            name="productivity-rating"
+                            id="star-4"
+                            value="4"
+                        >
+                        <label for="star-4" title="4 звезды">★</label>
+
+                        <input
+                            type="radio"
+                            name="productivity-rating"
+                            id="star-5"
+                            value="5"
+                        >
+                        <label for="star-5" title="5 звёзд">★</label>
+
+                    </div>
+
+                    <span class="field-hint">
+                        Оцени неделю от 1 до 5
+                    </span>
+
+                </div>
+
+
+                <!-- УСПЕХИ -->
+                <div class="reflection-field">
+
+                    <label for="reflection-success">
+                        Что получилось на этой неделе?
+                    </label>
+
+                    <textarea
+                        id="reflection-success"
+                        rows="3"
+                        placeholder="Запиши свои достижения и то, чем ты гордишься..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- ТРУДНОСТИ -->
+                <div class="reflection-field">
+
+                    <label for="reflection-difficulties">
+                        Что не получилось?
+                    </label>
+
+                    <textarea
+                        id="reflection-difficulties"
+                        rows="3"
+                        placeholder="Какие задачи остались невыполненными? С какими трудностями ты столкнулась?"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- УЛУЧШЕНИЯ -->
+                <div class="reflection-field">
+
+                    <label for="reflection-improvements">
+                        Что стоит улучшить?
+                    </label>
+
+                    <textarea
+                        id="reflection-improvements"
+                        rows="3"
+                        placeholder="Что можно изменить в своём планировании или подходе к задачам?"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- СЛЕДУЮЩАЯ НЕДЕЛЯ -->
+                <div class="reflection-field">
+
+                    <label for="reflection-next-week">
+                        Что перенести на следующую неделю?
+                    </label>
+
+                    <textarea
+                        id="reflection-next-week"
+                        rows="3"
+                        placeholder="Запиши незавершённые задачи и новые планы..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- ВПЕЧАТЛЕНИЯ -->
+                <div class="reflection-field">
+
+                    <label for="reflection-impressions">
+                        Общие впечатления от недели
+                    </label>
+
+                    <textarea
+                        id="reflection-impressions"
+                        rows="3"
+                        placeholder="Какие эмоции и мысли остались после этой недели?"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- СОХРАНЕНИЕ -->
+                <div class="reflection-actions">
+
+                    <button
+                        type="button"
+                        id="save-reflection-button"
+                        class="save-reflection-button"
+                    >
+                        Сохранить рефлексию
+                    </button>
+
+                </div>
+
+            </div>
+
         </section>
 
-        <footer>
-            StudyFlow · Планируй своё время осознанно
-        </footer>
+
     </main>
 
+
     <script src="/static/script.js"></script>
+    <script src="/static/calendar.js"></script>
+
 </body>
 </html>

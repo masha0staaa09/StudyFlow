@@ -396,3 +396,1007 @@ footer {
     }
 }
 
+/* Weekly calendar */
+
+
+/* Weekly calendar */
+
+.calendar-section {
+    background: #ffffff;
+    border: 1px solid #e9eaf0;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.calendar-heading h2 {
+    font-size: 27px;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.calendar-navigation button {
+    min-width: 40px;
+}
+
+#calendar-week-label {
+    margin-left: auto;
+    color: #77798d;
+    font-size: 14px;
+}
+
+.event-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fafaff;
+    border: 1px solid #ebe9f7;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.event-form h3 {
+    margin-bottom: 8px;
+}
+
+.event-form label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #55566a;
+}
+
+.event-form input,
+.event-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dedee9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #25283b;
+}
+
+.calendar-grid-wrapper {
+    overflow: auto;
+    max-height: 800px;
+    padding-bottom: 8px;
+    border: 1px solid #e9eaf0;
+    border-radius: 10px;
+}
+
+/* Основная сетка календаря */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: 58px repeat(7, minmax(140px, 1fr));
+    grid-template-rows: 65px auto 1440px;
+    min-width: 1100px;
+    background: #ffffff;
+}
+
+/* Заголовки дней */
+
+.calendar-corner {
+    grid-column: 1;
+    grid-row: 1;
+    border-bottom: 1px solid #e9eaf0;
+}
+
+.calendar-day-header {
+    grid-row: 1;
+    padding: 12px 8px;
+    text-align: center;
+    border-bottom: 1px solid #e9eaf0;
+    border-left: 1px solid #e9eaf0;
+    background: #fafaff;
+}
+
+.calendar-day-header h3 {
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.calendar-day-header span {
+    display: block;
+    font-size: 12px;
+    color: #85869a;
+    margin-top: 5px;
+}
+
+.calendar-day-header.today {
+    background: #f0edff;
+    color: #6558c9;
+}
+
+/* Область задач под заголовками дней */
+
+.calendar-tasks-label {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 12px 4px;
+    color: #85869a;
+    font-size: 10px;
+    text-align: center;
+    border-bottom: 1px solid #e9eaf0;
+}
+
+.calendar-day-tasks {
+    grid-row: 2;
+    min-height: 75px;
+    padding: 10px;
+    border-left: 1px solid #e9eaf0;
+    border-bottom: 1px solid #e9eaf0;
+    background: #fafaff;
+}
+
+.calendar-day-tasks h4 {
+    font-size: 12px;
+    color: #6558c9;
+    margin-bottom: 8px;
+}
+
+.calendar-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.calendar-task-card {
+    background: #ffffff;
+    border: 1px solid #e9eaf0;
+    border-radius: 7px;
+    padding: 7px;
+}
+
+.calendar-task-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.calendar-task-checkbox {
+    margin-top: 2px;
+    accent-color: #6558c9;
+    cursor: pointer;
+}
+
+.calendar-task-title {
+    font-size: 11px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.calendar-task-card.completed .calendar-task-title {
+    color: #999aaa;
+    text-decoration: line-through;
+}
+
+.calendar-task-card .priority {
+    display: inline-block;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.calendar-empty {
+    color: #aaaaba;
+    font-size: 11px;
+}
+
+/* Шкала времени слева */
+
+.calendar-time-axis {
+    grid-column: 1;
+    grid-row: 3;
+    background: #ffffff;
+}
+
+.calendar-hour-label {
+    height: 60px;
+    padding: 0 6px;
+    color: #85869a;
+    font-size: 11px;
+    text-align: right;
+    transform: translateY(-7px);
+}
+
+/* Почасовые колонки дней */
+
+.calendar-day-timeline {
+    grid-row: 3;
+    position: relative;
+    height: 1440px;
+    border-left: 1px solid #e9eaf0;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 59px,
+        #e9eaf0 59px,
+        #e9eaf0 60px
+    );
+}
+
+/* Карточки событий */
+
+.calendar-event {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    z-index: 2;
+    overflow: hidden;
+    padding: 5px 7px;
+    background: #eeeaff;
+    border-left: 3px solid #7568d5;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-event-time {
+    color: #6558c9;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.calendar-event h4 {
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.calendar-event p {
+    color: #77798d;
+    font-size: 10px;
+    line-height: 1.3;
+}
+
+.calendar-event-actions {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.calendar-event-actions button {
+    padding: 4px 6px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background: #ffffff;
+    color: #6558c9;
+    font-size: 10px;
+}
+
+.calendar-event-actions .delete {
+    color: #b6414b;
+}
+
+/* Адаптация */
+
+@media (max-width: 650px) {
+    .calendar-section {
+        padding: 18px;
+    }
+
+    .calendar-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .calendar-navigation {
+        flex-wrap: wrap;
+    }
+
+    #calendar-week-label {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .event-form .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Основная навигация */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.main-navigation a {
+    color: #55566a;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: color 0.2s;
+}
+
+.main-navigation a:hover {
+    color: #6558c9;
+}
+
+/* Раздел моей недели */
+
+.week-section {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Статистика недели */
+
+.weekly-statistics {
+    background: #ffffff;
+    border: 1px solid #e9eaf0;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.weekly-statistics .section-heading {
+    margin-bottom: 22px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.statistics-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background: #fafaff;
+    border: 1px solid #ebe9f7;
+    border-radius: 12px;
+}
+
+.statistics-label {
+    color: #77798d;
+    font-size: 13px;
+}
+
+.statistics-card strong {
+    color: #6558c9;
+    font-size: 28px;
+}
+
+/* Полоса прогресса */
+
+.progress-container {
+    margin-top: 25px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #55566a;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #eeeef5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #6558c9;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* Рефлексия */
+
+.reflection-section {
+    margin-top: 45px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e9eaf0;
+    border-radius: 18px;
+}
+
+.reflection-content {
+    margin-top: 20px;
+    background: #fafaff;
+    border: 1px solid #ebe9f7;
+    border-radius: 12px;
+}
+
+/* Адаптация для телефонов */
+
+@media (max-width: 650px) {
+    .header {
+        min-height: 75px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 15px 20px;
+    }
+
+    .main-navigation {
+        width: 100%;
+        gap: 20px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .weekly-statistics,
+    .reflection-section {
+        padding: 18px;
+    }
+}
+
+/* РЕФЛЕКСИЯ НЕДЕЛИ */
+
+.reflection-section {
+    margin-top: 45px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e9eaf0;
+    border-radius: 18px;
+}
+
+.reflection-section .section-heading {
+    margin-bottom: 22px;
+}
+
+/* Блок прогресса */
+
+.weekly-statistics {
+    margin-top: 20px;
+    padding: 24px;
+    background: #fafaff;
+    border: 1px solid #ebe9f7;
+    border-radius: 14px;
+}
+
+.progress-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.progress-title h3 {
+    margin: 0;
+    color: #45465a;
+    font-size: 17px;
+}
+
+.progress-title strong {
+    color: #d66b78;
+    font-size: 30px;
+}
+
+/* Горизонтальная полоса прогресса */
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    background: #eeeef5;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #d66b78;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Выполненные и оставшиеся задачи */
+
+.progress-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 16px;
+    color: #77798d;
+    font-size: 14px;
+}
+
+.progress-details strong {
+    color: #45465a;
+}
+
+/* Содержимое рефлексии */
+
+.reflection-content {
+    margin-top: 24px;
+    padding: 20px;
+    background: #fafaff;
+    border: 1px solid #ebe9f7;
+    border-radius: 12px;
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 650px) {
+    .reflection-section {
+        padding: 18px;
+    }
+
+    .weekly-statistics {
+        padding: 18px;
+    }
+
+    .progress-details {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+/* ==============================
+   КАРТОЧКА ЦЕЛИ НЕДЕЛИ
+============================== */
+
+.primary-goal-card {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    padding: 32px 38px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        #eeeaff 0%,
+        #f7f4ff 55%,
+        #e9e3ff 100%
+    );
+
+    border: 1px solid #ded6ff;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(101, 88, 201, 0.08);
+}
+
+.primary-goal-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.primary-goal-card .eyebrow {
+    margin-bottom: 12px;
+}
+
+.primary-goal-card h2 {
+    color: #39315f;
+    font-size: 27px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+#primary-goal-description {
+    color: #716b91;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.primary-goal-status {
+    display: inline-flex;
+    margin-top: 20px;
+    padding: 8px 14px;
+
+    background: #ffffff;
+    border: 1px solid #e3dcff;
+    border-radius: 20px;
+
+    color: #6558c9;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.primary-goal-decoration {
+    color: #b7a9f3;
+    font-size: 75px;
+    line-height: 1;
+    padding: 0 15px;
+}
+
+/* Кнопки карточки */
+
+.primary-goal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+/* Форма цели недели */
+
+.weekly-goals-section {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e9eaf0;
+    border-radius: 18px;
+}
+
+.weekly-goal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+
+    background: #fafaff;
+    border: 1px solid #ebe9f7;
+    border-radius: 12px;
+}
+
+.weekly-goal-form label {
+    color: #55566a;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.weekly-goal-form input,
+.weekly-goal-form textarea {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #dedee9;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #25283b;
+    outline: none;
+}
+
+.weekly-goal-form input:focus,
+.weekly-goal-form textarea:focus {
+    border-color: #7568d5;
+}
+
+.weekly-goal-form textarea {
+    resize: vertical;
+}
+
+/* Адаптация карточки */
+
+@media (max-width: 650px) {
+    .primary-goal-card {
+        padding: 24px;
+    }
+
+    .primary-goal-card h2 {
+        font-size: 22px;
+    }
+
+    .primary-goal-decoration {
+        font-size: 45px;
+        padding: 0;
+    }
+
+    .weekly-goals-section {
+        padding: 18px;
+    }
+
+    .weekly-goal-form {
+        padding: 16px;
+    }
+}
+
+/* ==============================
+   РЕФЛЕКСИЯ НЕДЕЛИ — ОБНОВЛЁННЫЙ ДИЗАЙН
+============================== */
+
+.reflection-section {
+    margin-top: 45px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e9eaf0;
+    border-radius: 18px;
+}
+
+/* Заголовок */
+
+.reflection-header {
+    margin-bottom: 28px;
+}
+
+.reflection-eyebrow {
+    color: #7568d5;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.reflection-header h2 {
+    color: #25283b;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.reflection-header > p:last-child {
+    color: #77798d;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+/* Карточка прогресса */
+
+.reflection-section .weekly-statistics {
+    margin: 0 0 25px;
+    padding: 25px;
+    background: linear-gradient(
+        120deg,
+        #f3f0ff 0%,
+        #faf9ff 100%
+    );
+    border: 1px solid #e8e2ff;
+    border-radius: 14px;
+}
+
+.progress-percent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+    color: #55566a;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.progress-percent strong {
+    color: #6558c9;
+    font-size: 30px;
+}
+
+.reflection-section .progress-track {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    background: #e8e5f3;
+    border-radius: 20px;
+}
+
+.reflection-section .progress-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #8b7ce0,
+        #6558c9
+    );
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.reflection-section .progress-details {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 16px;
+    color: #77798d;
+    font-size: 14px;
+}
+
+.reflection-section .progress-details strong {
+    color: #45465a;
+}
+
+/* Основная карточка рефлексии */
+
+.reflection-section .reflection-content {
+    margin-top: 0;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e9eaf0;
+    border-radius: 14px;
+}
+
+/* Заголовок формы */
+
+.reflection-form-heading {
+    margin-bottom: 25px;
+}
+
+.reflection-form-heading h3 {
+    color: #25283b;
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.reflection-form-heading p {
+    color: #85869a;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Оценка продуктивности */
+
+.reflection-rating {
+    padding: 22px;
+    margin-bottom: 25px;
+    background: #fafaff;
+    border: 1px solid #ebe9f7;
+    border-radius: 12px;
+}
+
+.reflection-question-title {
+    display: block;
+    margin-bottom: 14px;
+    color: #55566a;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.rating-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+}
+
+.rating-stars input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rating-stars label {
+    color: #dcd9e9;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.rating-stars label:hover,
+.rating-stars label:hover ~ label,
+.rating-stars input:checked ~ label {
+    color: #8b7ce0;
+}
+
+.rating-stars label:hover {
+    transform: scale(1.12);
+}
+
+.rating-stars input:focus-visible + label {
+    outline: 2px solid #6558c9;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.field-hint {
+    display: block;
+    margin-top: 12px;
+    color: #85869a;
+    font-size: 12px;
+}
+
+/* Поля рефлексии */
+
+.reflection-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.reflection-field label {
+    color: #55566a;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.reflection-field textarea {
+    width: 100%;
+    min-height: 105px;
+    padding: 14px 16px;
+    background: #fafaff;
+    border: 1px solid #dedee9;
+    border-radius: 9px;
+    color: #25283b;
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.reflection-field textarea::placeholder {
+    color: #a0a0b0;
+}
+
+.reflection-field textarea:focus {
+    background: #ffffff;
+    border-color: #7568d5;
+}
+
+/* Кнопка сохранения */
+
+.reflection-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 28px;
+}
+
+.save-reflection-button {
+    padding: 13px 22px;
+    background: #6558c9;
+    border: none;
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s, opacity 0.2s;
+}
+
+.save-reflection-button:hover {
+    background: #5548b5;
+    transform: translateY(-1px);
+}
+
+.save-reflection-button:active {
+    transform: translateY(0);
+}
+
+/* Адаптация для телефона */
+
+@media (max-width: 650px) {
+    .reflection-section {
+        padding: 18px;
+    }
+
+    .reflection-section .weekly-statistics {
+        padding: 18px;
+    }
+
+    .reflection-section .reflection-content {
+        padding: 18px;
+    }
+
+    .reflection-form-heading h3 {
+        font-size: 19px;
+    }
+
+    .reflection-rating {
+        padding: 18px;
+    }
+
+    .progress-percent strong {
+        font-size: 25px;
+    }
+
+    .reflection-section .progress-details {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .save-reflection-button {
+        width: 100%;
+    }
+}
