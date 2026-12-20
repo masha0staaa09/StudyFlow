@@ -7,9 +7,21 @@ authors = [
 ]
 requires-python = "^3.14"
 dependencies = [
+    "fastapi (>=0.168.1,<0.169.0)",
+    "uvicorn[standard] (>=0.58.0,<0.59.0)",
+    "sqlalchemy (>=2.1.10,<3.0.0)",
+    "psycopg[binary] (>=3.3.10,<4.0.0)",
+    "python-dotenv (>=1.2.4,<2.0.0)"
 ]
 
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "httpx (>=0.29.0,<0.30.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)"
+]
